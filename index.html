@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11101b"><link rel="manifest" href="manifest.webmanifest">
+<title>PanelFlow Free — Manhwa Recap AI</title>
+<style>
+:root{color-scheme:dark;--bg:#0e0d16;--card:#191827;--line:#302d43;--muted:#aaa6bc;--a:#a78bfa;--b:#ed8bd2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#35224d,transparent 45%),var(--bg);color:#f7f3ff;font:15px/1.5 system-ui,Arial,sans-serif}.top{padding:17px max(16px,calc((100% - 900px)/2));border-bottom:1px solid #ffffff18;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:850;font-size:19px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted)}.pill{font-size:10px;color:#baf5d1;border:1px solid #3b7855;border-radius:20px;padding:5px 9px}.wrap{max-width:900px;margin:auto;padding:25px 15px 40px}.hero{text-align:center;margin:12px 0 24px}.hero h1{font-size:clamp(30px,7vw,48px);line-height:1.08;margin:9px 0;letter-spacing:-1.5px}.hero h1 em{font-style:normal;background:linear-gradient(90deg,#bdaaff,#f3a4dc);color:transparent;background-clip:text}.hero p{color:var(--muted);max-width:600px;margin:10px auto;font-size:13px}.card{background:linear-gradient(145deg,#1c1a2c,#171622);border:1px solid var(--line);border-radius:17px;padding:18px;margin:13px 0}.head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}.head h2{font-size:16px;margin:0}.num{color:#c7b5ff;font-size:10px;border:1px solid #8065cb66;border-radius:7px;padding:4px 7px;margin-right:7px}label{display:block;font-size:12px;font-weight:700;margin:13px 0 6px}input,textarea,select{width:100%;border:1px solid #39364c;background:#100f19;color:#fff;border-radius:10px;padding:12px;font:inherit;font-size:13px}input[type=file]{padding:10px}input[type=checkbox]{width:auto;accent-color:#a78bfa}textarea{resize:vertical;line-height:1.6}.muted,.note{color:var(--muted);font-size:11px}.note{background:#a78bfa12;border:1px solid #a78bfa30;border-radius:9px;padding:10px;margin-top:10px}.btn{border:0;border-radius:11px;padding:13px 15px;font-weight:800;cursor:pointer}.primary{width:100%;background:linear-gradient(100deg,#8b5cf6,#d65aa9);color:white;margin-top:15px}.secondary{background:#29263a;color:#eee;border:1px solid #454058;padding:8px 11px;font-size:11px}.btn:disabled{opacity:.5}.filelist{font-size:11px;color:#c9c3d9;margin-top:8px;white-space:pre-wrap}.progress{font-size:12px;color:#cdbbff;white-space:pre-wrap;margin:10px 0}.out{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.85 Georgia,serif;color:#f0ebfa}.hidden{display:none!important}.actions{display:flex;gap:7px;flex-wrap:wrap}.warn{font-size:11px;color:#f6d7a5}.small{font-size:10px;color:#8f8aa3}footer{text-align:center;color:#777287;font-size:10px;padding:20px}@media(min-width:720px){.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+<header class="top"><div class="brand">✦ PanelFlow <small>FREE MANHWA RECAP STUDIO</small></div><span class="pill">ANDROID + WEB</span></header>
+<main class="wrap">
+<section class="hero"><div class="small">YOUR PANELS. YOUR STORY. YOUR NARRATION.</div><h1>Turn chapters into<br><em>cinematic recaps.</em></h1><p>Choose chapter PDFs or images, let AI inspect them in order, then create an original third-person narration.</p></section>
+
+<section class="card">
+ <div class="head"><h2><span class="num">01</span>Connect free AI</h2><span class="muted">ONE-TIME SETUP</span></div>
+ <label for="key">Gemini API key</label><input id="key" type="password" autocomplete="off" placeholder="Paste your Google AI Studio API key">
+ <div style="display:flex;align-items:center;gap:8px;margin-top:9px"><input type="checkbox" id="remember"><label for="remember" style="margin:0;font-weight:500">Remember key on this phone</label></div>
+ <div class="note">Get a key free from <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" style="color:#cbb8ff">Google AI Studio</a>. Use an eligible free-tier project and a free-tier model. Free quotas and account eligibility vary; this app never enables paid billing automatically.</div>
+ <div class="small" style="margin-top:7px">Privacy: your key is sent directly from this browser to Google. Don't share this app with your key saved. You can remove it any time by clearing it here.</div>
+</section>
+
+<section class="card">
+ <div class="head"><h2><span class="num">02</span>Upload chapter</h2><span class="muted">PDF / IMAGES</span></div>
+ <label for="files">Select one PDF or multiple page images</label>
+ <input id="files" type="file" accept="application/pdf,image/png,image/jpeg,image/webp" multiple>
+ <div id="filelist" class="filelist">No files selected yet.</div>
+ <div class="two">
+  <div><label for="title">Manhwa / chapter title</label><input id="title" placeholder="e.g. The Millennial Cultivator — Chapter 12"></div>
+  <div><label for="style">Narration style</label><select id="style"><option>Cinematic, emotional and mysterious</option><option>Fast-paced action and intense battles</option><option>Dark, suspenseful and dramatic</option><option>Clear, simple and engaging</option><option>Emotional character-focused storytelling</option></select></div>
+ </div>
+ <div class="two">
+  <div><label for="length">Script length</label><select id="length"><option>Medium (3–5 minutes)</option><option>Short (1–2 minutes)</option><option>Long (8–12 minutes)</option><option>Very long (as detailed as source allows)</option></select></div>
+  <div><label for="pages">PDF page range (optional)</label><input id="pages" placeholder="e.g. 1-20 (blank = all pages)"></div>
+ </div>
+ <label for="extra">Extra instructions</label><textarea id="extra" rows="3" placeholder="Cover every panel in order. Don't skip scenes. Explain why important actions matter."></textarea>
+ <div class="note">For reliability, PDF pages are sent in small ordered groups. Very large chapters may need to be split into multiple runs. The free AI quota may limit how many groups you can process.</div>
+ <button id="go" class="btn primary">✦ Analyse pages and generate recap</button>
+ <div id="progress" class="progress"></div>
+</section>
+
+<section class="card">
+ <div class="head"><h2><span class="num">03</span>Your narration</h2><div class="actions"><button id="copy" class="btn secondary" disabled>Copy</button><button id="save" class="btn secondary" disabled>Download TXT</button></div></div>
+ <div id="result" class="out muted">Your finished narration will appear here.</div>
+</section>
+<footer>PanelFlow Free · Personal-use starter · AI quota and internet connection required</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const MODEL="gemini-3.8-flash";
+let finalText="";
+if(localStorage.getItem("pf_gemini_key")){$("key").value=localStorage.getItem("pf_gemini_key");$("remember").checked=true;}
+$("remember").addEventListener("change",()=>{if($("remember").checked&&$("key").value.trim())localStorage.setItem("pf_gemini_key",$("key").value.trim());else localStorage.removeItem("pf_gemini_key");});
+$("key").addEventListener("input",()=>{if($("remember").checked)localStorage.setItem("pf_gemini_key",$("key").value.trim());});
+$("files").addEventListener("change",()=>{$("filelist").textContent=[...$("files").files].map(f=>`${f.name} (${(f.size/1024/1024).toFixed(1)} MB)`).join("\n")||"No files selected yet.";});
+function setProgress(s){$("progress").textContent=s;}
+function parseRange(s,total){if(!s.trim())return [1,total];let m=s.trim().match(/^(\d+)\s*-\s*(\d+)$/);if(!m)throw Error("Enter page range like 1-20, or leave blank.");let a=+m[1],b=+m[2];if(a<1||b<a||b>total)throw Error(`Page range must be between 1 and ${total}.`);return [a,b];}
+async function toData(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result.split(",")[1]);r.onerror=reject;r.readAsDataURL(file);});}
+async function resizeImage(file){let img=await createImageBitmap(file);let scale=Math.min(1,1500/Math.max(img.width,img.height));let c=document.createElement("canvas");c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext("2d").drawImage(img,0,0,c.width,c.height);let blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.82));return {mimeType:"image/jpeg",data:await toData(blob)};}
+async function collectPages(files){
+ let pages=[];
+ for(const file of files){
+  if(file.type==="application/pdf"||file.name.toLowerCase().endsWith(".pdf")){
+   if(!window.pdfjsLib)throw Error("PDF reader could not load. Check your internet connection and reload.");
+   const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+   const [start,end]=parseRange($("pages").value,pdf.numPages);
+   for(let n=start;n<=end;n++){
+    setProgress(`Reading PDF page ${n} of ${end}…`);
+    const p=await pdf.getPage(n),v=p.getViewport({scale:1.35}),c=document.createElement("canvas");c.width=v.width;c.height=v.height;
+    await p.render({canvasContext:c.getContext("2d"),viewport:v}).promise;
+    const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.78));
+    pages.push({label:`${file.name} — page ${n}`,mimeType:"image/jpeg",data:await toData(blob)});
+   }
+  }else if(file.type.startsWith("image/")) pages.push({label:file.name,...await resizeImage(file)});
+  else throw Error("Unsupported file: "+file.name);
+ }
+ return pages;
+}
+async function gemini(parts,apiKey,maxTokens=3500){
+ const resp=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`,{
+  method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({contents:[{role:"user",parts}],generationConfig:{temperature:0.65,maxOutputTokens:maxTokens}})
+ });
+ const data=await resp.json();
+ if(!resp.ok)throw Error(data.error?.message||`Gemini request failed (${resp.status}). Check API key, model access and free quota.`);
+ return (data.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("\n").trim();
+}
+$("go").addEventListener("click",async()=>{
+ const key=$("key").value.trim(),files=[...$("files").files];
+ if(!key){setProgress("Add your Gemini API key first.");return;}
+ if(!files.length){setProgress("Choose a PDF or some page images first.");return;}
+ $("go").disabled=true;$("copy").disabled=$("save").disabled=true;$("result").textContent="Generating…";finalText="";
+ try{
+  const pages=await collectPages(files);
+  if(!pages.length)throw Error("No pages found in the selected files.");
+  const title=$("title").value||"Untitled manhwa chapter";
+  const style=$("style").value;
+  const extra=$("extra").value;
+  let summaries=[];
+  const batchSize=3;
+  for(let i=0;i<pages.length;i+=batchSize){
+   const batch=pages.slice(i,i+batchSize);
+   setProgress(`Analysing pages ${i+1}–${Math.min(i+batchSize,pages.length)} of ${pages.length} in reading order…`);
+   const parts=[{text:`You are a careful visual manhwa story analyst. Inspect the attached pages in the exact order provided. Identify visible actions, expressions, setting, characters, readable dialogue/captions and cause-effect. Describe each page in sequence. Do not invent unclear details. Keep names and events consistent. Chapter: ${title}. These are pages ${i+1} through ${i+batch.length} of the selected sequence. Output a concise but detailed numbered scene log.`}];
+   for(const p of batch){parts.push({text:`PAGE: ${p.label}`});parts.push({inline_data:{mime_type:p.mimeType,data:p.data}});}
+   const s=await gemini(parts,key,3500);summaries.push(s);
+  }
+  setProgress("All pages analysed. Writing the complete narration…");
+  const combined=summaries.map((s,i)=>`PAGE GROUP ${i+1}:\n${s}`).join("\n\n");
+  const prompt=`Write an original YouTube manhwa recap narration for "${title}". Style: ${style}. Length: ${$("length").value}. Additional instructions: ${extra||"Cover every supplied event in order without skipping scenes."}
+Use one invisible third-person narrator only. Never use first person or speak as a character. Start with a compelling curiosity hook, then tell events in exact order. Explain what happens and why it matters. Use clear, natural, emotionally engaging English with cinematic pacing. Preserve dialogue meaning but do not copy long dialogue verbatim. Do not invent any event, identity, motive, power, or outcome absent from the notes. If a detail is uncertain, phrase it cautiously. Output only the finished narration, no headings or production directions.
+VISUAL SCENE NOTES IN ORIGINAL PAGE ORDER:
+${combined}`;
+  finalText=await gemini([{text:prompt}],key,7000);
+  if(!finalText)throw Error("The model returned an empty script. Try fewer pages.");
+  $("result").textContent=finalText;$("copy").disabled=$("save").disabled=false;
+  setProgress(`Done. Analysed ${pages.length} page(s). Review names and panel order before publishing.`);
+ }catch(e){$("result").textContent="";setProgress("Error: "+e.message);}
+ finally{$("go").disabled=false;}
+});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(finalText);$("copy").textContent="Copied!";setTimeout(()=>$("copy").textContent="Copy",1200);}catch{setProgress("Copy was blocked by your browser. Select the text and copy it manually.");}});
+$("save").addEventListener("click",()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([finalText],{type:"text/plain;charset=utf-8"}));a.href=u;a.download="manhwa-recap-script.txt";a.click();URL.revokeObjectURL(u);});
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
