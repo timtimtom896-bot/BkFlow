@@ -46,12 +46,12 @@
  <div class="head"><h2><span class="num">03</span>Your narration</h2><div class="actions"><button id="copy" class="btn secondary" disabled>Copy</button><button id="save" class="btn secondary" disabled>Download TXT</button></div></div>
  <div id="result" class="out muted">Your finished narration will appear here.</div>
 </section>
-<footer>PanelFlow Free · Personal-use starter · AI quota and internet connection required</footer>
+<footer>BkFlow Free · Personal-use starter · AI quota and internet connection required</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-const MODEL="gemini-3.8-flash";
+const MODEL="gemini-3.5-flash";
 let finalText="";
 if(localStorage.getItem("pf_gemini_key")){$("key").value=localStorage.getItem("pf_gemini_key");$("remember").checked=true;}
 $("remember").addEventListener("change",()=>{if($("remember").checked&&$("key").value.trim())localStorage.setItem("pf_gemini_key",$("key").value.trim());else localStorage.removeItem("pf_gemini_key");});
